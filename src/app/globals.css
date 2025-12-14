@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070910;
+  --foreground: #f5f6ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: radial-gradient(ellipse at top, rgba(37, 47, 89, 0.5), transparent 55%),
+    radial-gradient(ellipse at bottom, rgba(13, 17, 35, 0.7), transparent 60%),
+    #070910;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background-image: radial-gradient(
+      circle at 10% 20%,
+      rgba(86, 246, 255, 0.05) 0,
+      transparent 35%
+    ),
+    radial-gradient(circle at 80% 10%, rgba(255, 84, 212, 0.05) 0, transparent 40%);
+  filter: blur(0);
+  z-index: 0;
+}
+
+body::after {
+  background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+a {
+  text-decoration: none;
+}
